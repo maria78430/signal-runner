@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal Runner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Circuit 01</p>
+          <h1>Signal Runner</h1>
+        </div>
+        <div class="top-actions">
+          <div class="score"><span>Score</span><strong id="score">0</strong></div>
+          <button id="soundButton" class="icon-button" type="button" aria-label="Toggle sound">SND</button>
+          <button id="pauseButton" class="icon-button" type="button" aria-label="Pause game">II</button>
+        </div>
+      </header>
+
+      <section class="game-layout">
+        <aside class="stats-panel">
+          <div class="stat">
+            <span>Level</span>
+            <strong id="levelNumber">01</strong>
+          </div>
+          <div class="stat">
+            <span>Moves</span>
+            <strong id="moves">0</strong>
+          </div>
+          <div class="stat">
+            <span>Shift</span>
+            <strong id="shiftTimer">8.0</strong>
+          </div>
+          <div class="cores" aria-label="Energy cores">
+            <span id="core1" class="core"></span>
+            <span id="core2" class="core"></span>
+            <span id="core3" class="core"></span>
+          </div>
+        </aside>
+
+        <div class="board-wrap">
+          <div id="board" class="board" aria-label="Circuit board"></div>
+          <div id="toast" class="toast" role="status"></div>
+        </div>
+
+        <aside class="objective-panel">
+          <p class="eyebrow">Objective</p>
+          <h2>Restore the route</h2>
+          <p>Rotate tiles to connect both terminals. Shift lanes every 8 seconds.</p>
+          <div class="legend">
+            <div><span class="legend-dot source"></span>Source</div>
+            <div><span class="legend-dot target"></span>Target</div>
+            <div><span class="legend-dot energy"></span>Energy</div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="gameDialog">
+      <div class="dialog-card">
+        <p id="dialogEyebrow" class="eyebrow">Circuit complete</p>
+        <h2 id="dialogTitle">Route restored</h2>
+        <p id="dialogText"></p>
+        <div class="dialog-actions">
+          <button id="secondaryButton" class="secondary-button" type="button">Restart</button>
+          <button id="primaryButton" class="primary-button" type="button">Next level</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
